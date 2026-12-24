@@ -15,22 +15,22 @@ ExecStart={{ chrony_exporter_install_dir }}/{{ chrony_exporter_bin_name }} \
           --chrony.address={{ chrony_exporter_chrony_address }} \
           --web.listen-address={{ chrony_exporter_web_listen }}:{{ chrony_exporter_web_port }} \
           --log.level={{ chrony_exporter_loglevel }} \
-{% if chrony_exporter_collector_sources is sameas true %}
+{% if chrony_exporter_collector_sources | bool %}
           --collector.sources \
 {% else %}
           --no-collector.sources \
 {% endif %}
-{% if chrony_exporter_collector_serverstats is sameas true %}
+{% if chrony_exporter_collector_serverstats | bool %}
           --collector.serverstats \
 {% else %}
           --no-collector.serverstats \
 {% endif %}
-{% if chrony_exporter_collector_tracking is sameas true %}
+{% if chrony_exporter_collector_tracking | bool %}
           --collector.tracking \
 {% else %}
           --no-collector.tracking \
 {% endif %}
-{% if chrony_exporter_collector_dns_lookup is sameas true %}
+{% if chrony_exporter_collector_dns_lookup | bool %}
           --collector.dns-lookups{{ ' \\' if chrony_exporter_extra_args | length > 0 else '' }}
 {% else %}
           --no-collector.dns-lookups{{ ' \\' if chrony_exporter_extra_args | length > 0 else '' }}
